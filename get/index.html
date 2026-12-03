@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Unwrap: food labels in plain English</title>
+<meta name="description" content="Scan a barcode, see how processed it is and what's behind the score, in plain English. Free on the App Store and Google Play.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Caveat+Brush&family=Figtree:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#2D5F3E; --cream:#F8F4EC; --surface:#FFFFFF; --soft:#F0E7D9;
+    --border:#E1D8C8; --text:#1E1B18; --text2:#6B6560; --muted:#6F6A64;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:520px;margin:0 auto;padding:20px 20px 40px}
+  header{display:flex;align-items:center;gap:8px}
+  header img{width:30px;height:30px}
+  header span{font-family:Figtree,sans-serif;font-weight:800;font-size:22px;color:var(--forest);letter-spacing:-.01em}
+
+  h1{font-family:Archivo,sans-serif;font-weight:800;font-stretch:112%;font-size:34px;line-height:1.05;margin:28px 0 10px;letter-spacing:-.01em}
+  .fx{font-family:"Caveat Brush",cursive;font-weight:400;color:var(--forest);font-size:1.15em}
+  .lede{margin:0 0 22px;color:var(--text)}
+
+  .swap{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 14px 16px}
+  .swap-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;text-align:center}
+  .prod{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .disc{width:72px;height:72px;border-radius:50%;display:flex;align-items:baseline;justify-content:center;padding-top:18px;color:#fff;font-family:Figtree,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+  .disc b{font-size:30px;line-height:1}
+  .disc small{font-size:15px;line-height:1}
+  .pname{font-family:Figtree,sans-serif;font-weight:600;font-size:14px;line-height:1.25}
+  .pbrand{display:block;color:var(--text2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .arrow{align-self:center;margin-top:-26px}
+  .swap-note{margin:14px 4px 0;font-size:15px;color:var(--text2);text-align:center}
+
+  .cta{margin:26px 0 10px}
+  .btn{display:block;width:100%;text-align:center;background:var(--forest);color:#fff;text-decoration:none;font-family:Figtree,sans-serif;font-weight:800;font-size:19px;padding:17px 20px;border-radius:14px}
+  .btn:focus-visible,.store:focus-visible,.more a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+  .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .store{display:block;text-align:center;border:1.5px solid var(--forest);color:var(--forest);text-decoration:none;font-family:Figtree,sans-serif;font-weight:600;font-size:15px;padding:11px 8px;border-radius:12px;background:var(--surface)}
+  .free{margin:10px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+
+  ul.how{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+  ul.how li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+  .n{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--forest);font-family:Figtree,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.how strong{font-family:Figtree,sans-serif;font-weight:600;display:block}
+
+  .me{margin:30px 0 0;padding:16px 18px;background:var(--soft);border-radius:16px;font-size:15px}
+  .more{margin:28px 0 0;text-align:center;font-size:15px;color:var(--text2)}
+  .more a{color:var(--forest);font-family:Figtree,sans-serif;font-weight:600}
+  footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted)}
+
+  @media (min-width:600px){ h1{font-size:42px;font-stretch:125%} .wrap{padding-top:32px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/assets/images/logo.png" alt="">
+    <span>unwrap</span>
+  </header>
+
+  <h1>Scan it. See what's in it. <span class="fx">Swap it.</span></h1>
+  <p class="lede">Point your phone at a barcode and Unwrap tells you how processed it is, which ingredients are behind that, and what to try instead.</p>
+
+  <section class="swap" aria-label="Example swap">
+    <div class="swap-row">
+      <div class="prod">
+        <div class="disc" style="background:#942215" aria-label="Score 9.5"><b>9</b><small>.5</small></div>
+        <div class="pname"><span class="pbrand">Nature Valley</span>Protein Salted Caramel Nut</div>
+      </div>
+      <svg class="arrow" width="44" height="24" viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h34M28 4l9 8-9 8" fill="none" stroke="#2D5F3E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="prod">
+        <div class="disc" style="background:#B46715" aria-label="Score 5.1"><b>5</b><small>.1</small></div>
+        <div class="pname"><span class="pbrand">Nakd</span>Protein Cocoa Hazelnut</div>
+      </div>
+    </div>
+    <p class="swap-note">Same aisle, same job, <span class="fx" style="font-size:1.25em">shorter label.</span> Scores from my own scans in Unwrap.</p>
+  </section>
+
+  <div class="cta">
+    <a class="btn" id="get" href="https://apps.apple.com/gb/app/unwrap-app/id6757312100">Download Unwrap, free</a>
+    <div class="stores" id="stores">
+      <a class="store" href="https://apps.apple.com/gb/app/unwrap-app/id6757312100">App Store</a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.edward.unwrap">Google Play</a>
+    </div>
+    <p class="free">Free to download and scan. No ads, and your data isn't sold.</p>
+  </div>
+
+  <ul class="how">
+    <li><span class="n">1</span><div><strong>Scan a barcode</strong>Get a processing score from 1 to 10, worked out from what's printed on the label.</div></li>
+    <li><span class="n">2</span><div><strong>Read the label in plain English
