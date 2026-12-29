@@ -28,6 +28,11 @@
   .fx{font-family:"Caveat Brush",cursive;font-weight:400;color:var(--forest);font-size:1.15em}
   .lede{margin:0 0 22px;color:var(--text)}
 
+  .gift{display:none;margin:0 0 22px;padding:16px 18px;background:var(--soft);border-left:4px solid var(--forest);border-radius:12px}
+  .gift.on{display:block}
+  .gift .k{display:block;font-family:Figtree,sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin-bottom:4px}
+  .gift p{margin:0;font-size:16px}
+
   .swap{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 14px 16px}
   .swap-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;text-align:center}
   .prod{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -69,6 +74,11 @@
   <h1>Scan it. See what's in it. <span class="fx">Swap it.</span></h1>
   <p class="lede">Point your phone at a barcode and Unwrap tells you how processed it is, which ingredients are behind that, and what to try instead.</p>
 
+  <section class="gift" id="gift" aria-label="January present">
+    <span class="k">A present from me</span>
+    <p>Join before the end of January and you get <strong>three months of Unwrap Supporter, free</strong>. That's the full app. No card, no payment, and it stops by itself.</p>
+  </section>
+
   <section class="swap" aria-label="Example swap">
     <div class="swap-row">
       <div class="prod">
@@ -87,12 +97,66 @@
   <div class="cta">
     <a class="btn" id="get" href="https://apps.apple.com/gb/app/unwrap-app/id6757312100">Download Unwrap, free</a>
     <div class="stores" id="stores">
-      <a class="store" href="https://apps.apple.com/gb/app/unwrap-app/id6757312100">App Store</a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=com.edward.unwrap">Google Play</a>
+      <a class="store" data-store="ios" href="https://apps.apple.com/gb/app/unwrap-app/id6757312100">App Store</a>
+      <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.edward.unwrap">Google Play</a>
     </div>
     <p class="free">Free to download and scan. No ads, and your data isn't sold.</p>
   </div>
 
   <ul class="how">
     <li><span class="n">1</span><div><strong>Scan a barcode</strong>Get a processing score from 1 to 10, worked out from what's printed on the label.</div></li>
-    <li><span class="n">2</span><div><strong>Read the label in plain English
+    <li><span class="n">2</span><div><strong>Read the label in plain English</strong>See which ingredients pushed the score up and what they actually are.</div></li>
+    <li><span class="n">3</span><div><strong>Find a swap</strong>Like-for-like products with shorter labels, or a make-your-own card if you'd rather skip the shop.</div></li>
+  </ul>
+
+  <p class="me">I'm Eddy, a firefighter and dad of two from the North West. I built Unwrap on my own because I wanted to know what was in the food I was buying, without the guilt trip.</p>
+
+  <p class="more">Just curious? <a href="https://unwrap-app.co.uk/">Have a look round the full website</a></p>
+
+  <footer>Unwrap · unwrap-app.co.uk</footer>
+</div>
+<script>
+  (function(){
+    // Apple provider token from App Store Connect > Analytics > Campaigns.
+    // Leave empty until it is known: the App Store link then works as normal, without a campaign label.
+    var APPLE_PT = "";
+    var APP_ID = "6757312100";
+    var PLAY_ID = "com.edward.unwrap";
+
+    // The January present shows until the end of 31 January 2027 (UK time).
+    if (Date.now() < Date.UTC(2027, 1, 1, 0, 0, 0)) {
+      document.getElementById("gift").className = "gift on";
+    }
+
+    // A campaign label can be added to this page's address, for example /get/?c=ig-ad-intro.
+    // It is passed on to the App Store or Google Play link so the stores can report, in total,
+    // how many people arrived from each place. This page stores nothing and sends nothing to Unwrap.
+    var m = /[?&]c=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search || "");
+    var c = m ? m[1].toLowerCase() : "";
+    var apple = "https://apps.apple.com/gb/app/unwrap-app/id" + APP_ID;
+    var play = "https://play.google.com/store/apps/details?id=" + PLAY_ID;
+    if (c) {
+      if (APPLE_PT) apple = "https://apps.apple.com/app/apple-store/id" + APP_ID + "?pt=" + APPLE_PT + "&ct=" + encodeURIComponent(c) + "&mt=8";
+      var names = {ig:"instagram", fb:"facebook", tt:"tiktok", yt:"youtube", em:"email", pr:"press"};
+      var src = names[c.split("-")[0]] || "other";
+      var medium = /(^|-)ad(-|$)/.test(c) ? "paid" : "social";
+      play += "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=" + medium + "&utm_campaign=" + c);
+    }
+    var links = document.querySelectorAll("a[data-store]");
+    for (var i = 0; i < links.length; i++) links[i].href = links[i].getAttribute("data-store") === "android" ? play : apple;
+
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var btn = document.getElementById("get");
+    if (android) {
+      btn.href = play;
+      btn.textContent = "Get it free on Google Play";
+    } else {
+      btn.href = apple;
+      if (ios) btn.textContent = "Get it free on the App Store";
+    }
+  })();
+</script>
+</body>
+</html>
